@@ -4,6 +4,7 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and polar coordinates using a finite-volume scheme in 1D.
 """
+from __future__ import annotations
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -154,15 +155,19 @@ class EulerSol:
     def __init__(self,
                  grid: np.array,                # computational grid
                  order: int=0,                  # order of equations, 0=cartesian, 1=cylindrical/polar, 2=spherical
-                 alpha: list=[0.5, 0.5],        # dissipative flux terms for spatial differencing (kept for API compatibility)
-                 beta: list=[0.25, 0.5],        # dissipative flux terms for spatial differencing (kept for API compatibility)
+                 alpha: list | None=None,        # dissipative flux terms for spatial differencing (kept for API compatibility)
+                 beta: list | None=None,        # dissipative flux terms for spatial differencing (kept for API compatibility)
                  gamma: float=1.4,              # ratio of specific heats
                  rho_limit: float=1e-6,         # limit density from dropping too low
-                 bcs: dict=None
+                 bcs: dict | None=None
                  ):
         """
         Solve Euler's system of equations describing the behavior of inviscid, compressible flow by reducing to a system of ordinary differential equations.
         """
+        if beta is None:
+            beta = [0.25, 0.5]
+        if alpha is None:
+            alpha = [0.5, 0.5]
         if bcs is None:
             bcs = {'rho' : ['gradient:0', 'gradient:0'],
                    'u'   : ['gradient:0', 'gradient:0'],
@@ -249,7 +254,7 @@ class EulerSol:
         dx_min = self.dr
 
         # convert y to primitives
-        rho, u, e, p = self.conv_state_to_prim(w)
+        rho, u, _e, p = self.conv_state_to_prim(w)
 
         # calculate sound speed
         p_safe = np.maximum(p, self.press_floor)
@@ -274,7 +279,7 @@ class EulerSol:
             elif spec_i.startswith('constant'):
                 arr[0] = float(spec_i.split(':')[1])
             else:
-                raise Exception(f"Boundary condition '{spec_i}' has not been implemented.")
+                raise ValueError(f"Boundary condition '{spec_i}' has not been implemented.")
 
         def upper(spec_i):
             if spec_i == 'reflective':
@@ -288,7 +293,7 @@ class EulerSol:
             elif spec_i.startswith('constant'):
                 arr[-1] = float(spec_i.split(':')[1])
             else:
-                raise Exception(f"Boundary condition '{spec_i}' has not been implemented.")
+                raise ValueError(f"Boundary condition '{spec_i}' has not been implemented.")
 
         lower(spec[0])
         upper(spec[1])

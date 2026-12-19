@@ -4,6 +4,8 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and polar coordinates using the Jameson-Shmidt Turkel numerical scheme in 1D.
 """
+from __future__ import annotations
+
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -16,18 +18,21 @@ class EulerSolQuasi1D:
     def __init__(self,
                  grid: np.array,                # computational grid
                  s_x: np.array,                 # area ratio as a function of axial distance
-                 alpha: list=[0.5, 0.5],        # dissipative flux terms for spatial differencing
-                 beta: list=[0.25, 0.5],        # dissipative flux terms for spatial differencing
+                 alpha: list | None=None,        # dissipative flux terms for spatial differencing
+                 beta: list | None=None,        # dissipative flux terms for spatial differencing
                  gamma: float=1.4,              # ratio of specific heats
                  r_spec_jpkgk: float=287.05287, # Ideal gas constant, J/kg-K
-                 bcs: dict={'u' : ['gradient:0', 'gradient:0'],
-                            'p' : ['reflective', 'gradient:0'],
-                            't' : ['gradient:0', 'gradient:0']
-                            }
+                 bcs: dict | None=None
                  ):
         """
         Solve Euler's system of equations describing the behavior of inviscid, compressible flow by reducing to a system of ordinary differential equations.
         """
+        if bcs is None:
+            bcs = {'u': ['gradient:0', 'gradient:0'], 'p': ['reflective', 'gradient:0'], 't': ['gradient:0', 'gradient:0']}
+        if beta is None:
+            beta = [0.25, 0.5]
+        if alpha is None:
+            alpha = [0.5, 0.5]
         self.grid = grid
         self.s_x  = s_x
         self.r_x  = np.sqrt(s_x)
@@ -214,7 +219,7 @@ class Rocket1D:
                         t_eval=self.times,
                         method=method)
         
-        rho_star_t, u_star_t, e_star_t, p_star_t = self.odes.conv_to_primitive(res.y)
+        rho_star_t, u_star_t, _e_star_t, p_star_t = self.odes.conv_to_primitive(res.y)
         self.rho = rho_star_t * self.rho_scale_kgpm3
         self.u   = u_star_t * np.sqrt(self.p_scale_pa / self.rho_scale_kgpm3)
         self.p   = p_star_t * self.p_scale_pa
@@ -223,9 +228,9 @@ class Rocket1D:
 
     def plot_area_relation(self):
         """ Plot the radius, area, and area derivative with respect to axial distance """
-        fig, ax = plt.subplots()
+        _fig, ax = plt.subplots()
         color = 'tab:blue'
-        p0 = ax.plot(self.odes.grid, self.odes.r_x, label='Area', color=color)
+        ax.plot(self.odes.grid, self.odes.r_x, label='Area', color=color)
         ax.set_ylim(0, self.odes.r_x.max())
         ax.grid(True)
         ax.set_xlabel('distance (m)')
@@ -234,7 +239,7 @@ class Rocket1D:
 
         color = 'tab:red'
         ax2 = ax.twinx()
-        p2 = ax2.plot(self.odes.ghost_grid, self.odes.ghost_s_x, label='dArea/dx', color=color)
+        ax2.plot(self.odes.ghost_grid, self.odes.ghost_s_x, label='dArea/dx', color=color)
         ax2.set_ylabel('dArea/dx (m)', color=color)
         ax2.tick_params(axis='y', labelcolor=color)
 
@@ -261,7 +266,7 @@ class Rocket1D:
 
     def plot_disc_times(self, n_plots=20):
         """ plots at discrete times """
-        fig, axes = plt.subplots(nrows=2, ncols=2, sharex=True,)
+        _fig, axes = plt.subplots(nrows=2, ncols=2, sharex=True,)
         def lin_plot(ax, var, desc, log=False):
             ## plot the solution at discrete times
             for it, t_temp in enumerate(self.times):

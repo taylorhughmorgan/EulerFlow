@@ -60,7 +60,7 @@ def test_closed_form_satisfies_self_similar_euler_odes():
         v_ln = 1.0 / dln_xi
         dln_g = (np.log(s.g_rhs(v + h)) - np.log(s.g_rhs(v - h))) / (2.0 * h) / dln_xi
         dln_z = (np.log(s.z_rhs(v + h)) - np.log(s.z_rhs(v - h))) / (2.0 * h) / dln_xi
-        g_xi = s.g_rhs(v)
+        s.g_rhs(v)
         z_xi = s.z_rhs(v)
 
         continuity = (v - 1.0) * dln_g + 3.0 * v + v_ln

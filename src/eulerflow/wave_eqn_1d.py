@@ -33,7 +33,7 @@ class WaveEqn:
         ## if cylindrical/polar or spherical coordinates are used, ensure that the ghost grid lower bound is greater than zero
         self.order = order
         if (order == 1 or order == 2) and self.ghost_grid[0] <= 0:
-            raise Exception(f"For cylindrical/polar or spherical coordinates, the ghost grid must be > 0. Lower bound={self.ghost_grid[0]}.")
+            raise ValueError(f"For cylindrical/polar or spherical coordinates, the ghost grid must be > 0. Lower bound={self.ghost_grid[0]}.")
         
         
         ## second order spatial difference

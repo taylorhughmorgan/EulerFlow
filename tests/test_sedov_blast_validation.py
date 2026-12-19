@@ -34,7 +34,7 @@ def blast_result():
 
 
 def test_strong_shock_fields_are_finite(blast_result):
-    blast, ts = blast_result
+    blast, _ts = blast_result
     assert np.all(np.isfinite(blast.rho))
     assert np.all(np.isfinite(blast.u))
     assert np.all(np.isfinite(blast.p))

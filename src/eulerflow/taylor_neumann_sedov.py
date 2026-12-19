@@ -134,7 +134,7 @@ class TaylorSol:
 
         ## Normalized self-similar profiles.  These are normalized by the
         ## immediate post-shock (strong-shock) values, so they range from 0 to 1.
-        log_fac = np.log((self.gamma + 1.0) / (self.gamma - 1.0))
+        np.log((self.gamma + 1.0) / (self.gamma - 1.0))
         self.rho_over_rho1 = self.g_profile * (self.gamma - 1) / (self.gamma + 1)
         self.v_over_v1 = self.xi_arr * self.v_profile * (self.gamma + 1) / 2
         log_p_ratio = self._log_g + self._log_z + 2.0 * np.log(self.xi_arr) + \
@@ -201,7 +201,7 @@ class TaylorSol:
             # sometimes the final value in t_grid is greater than the final time
             self.t_grid[self.t_grid > self.t_final] = self.t_final
         else:
-            raise Exception(f"'{time_interval}' is not an acceptable argument for time scaling.")
+            raise ValueError(f"'{time_interval}' is not an acceptable argument for time scaling.")
         
         self.r_grid = np.linspace(0, r_domain, num=self.npts)
         self.t_mesh, self.r_mesh = np.meshgrid(self.t_grid, self.r_grid)
@@ -350,7 +350,7 @@ class TaylorSol:
 
     def plot_disc_times(self, outevery=10):
         """ Plot each variable at discrete times """
-        fig, axes = plt.subplots(nrows=2, ncols=2)
+        _fig, axes = plt.subplots(nrows=2, ncols=2)
         t_grid_ms = self.t_grid * 1000
         for it, t_temp in enumerate(t_grid_ms):
             if it % outevery == 0:
@@ -371,7 +371,7 @@ class TaylorSol:
 
     def plot_self_similar(self):
         """ Plot results of self-similar solution to the Taylor-Von Neumann-Sedov blast problem"""
-        fig, axes = plt.subplots(nrows=4)
+        _fig, axes = plt.subplots(nrows=4)
         def each_plot(ax, val, desc, log_plot=False):
             if log_plot:
                 ax.semilogy(self.xi_arr, val)
@@ -389,7 +389,7 @@ class TaylorSol:
 
     def plot_scaled_sol(self):
         """ Plot the scaled, self-similar solution rho/rho_2, v/v_2, p/p_2 """
-        fig, ax = plt.subplots()
+        _fig, ax = plt.subplots()
         # plotting rho/rho_1, v/v_1, and p/p_1 on the same axis because they range from zero to 1
         ax.plot(self.xi_arr, self.rho_over_rho1, "C0", label=r'$\rho/\rho_2$')
         ax.plot(self.xi_arr, self.v_over_v1, "C1", label=r'$v/v_2$')

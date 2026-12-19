@@ -4,6 +4,8 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and spherical coordinates using a MUSCL-HLLC finite-volume scheme in 1D.
 """
+from __future__ import annotations
+
 import time
 from math import gamma as gamma_func
 
@@ -28,7 +30,7 @@ class SedovBlast:
                  gamma: float=1.4,          # ratio of specific heats, N/A
                  min_n_grid_pts: int=500,      # minimum number of grid points
                  relax_factor: float=0.15,   # step function relaxation factor, improves numerical stability
-                 bcs: dict=None,            # boundary conditions; defaults to symmetry at origin
+                 bcs: dict | None=None,            # boundary conditions; defaults to symmetry at origin
                  ):
         """
         Convert the parameters of the Sedov blast to nondimensional form, for speed and numerical stability.
@@ -125,7 +127,7 @@ class SedovBlast:
         self.t_mesh_s, self.r_mesh_m = np.meshgrid(self.t_s, self.r_m)
 
         ## converting results.y into primatives then converting to SI values
-        rho_star_t, u_star_t, e_star_t, p_star_t = odes.conv_to_primitive(res.y)
+        rho_star_t, u_star_t, _e_star_t, p_star_t = odes.conv_to_primitive(res.y)
         self.rho = rho_star_t * self.rho0_kgpm3
         self.u   = u_star_t * np.sqrt(self.p0_pa / self.rho0_kgpm3)
         self.p   = p_star_t * self.p0_pa
@@ -154,7 +156,7 @@ class SedovBlast:
 
     def plot_disc_times(self, n_plots=20):
         """ plots at discrete times """
-        fig, axes = plt.subplots(nrows=2, ncols=2, sharex=True,)
+        _fig, axes = plt.subplots(nrows=2, ncols=2, sharex=True,)
         def lin_plot(ax, var, desc, log=False):
             ## plot the solution at discrete times
             for it, t_temp in enumerate(self.t_s):

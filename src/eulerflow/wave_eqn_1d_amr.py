@@ -58,7 +58,7 @@ class AdaptiveGrid:
     def plot(self, field):
         """ plotting the new and old fields """
         field_interp = self.interp_field(field)
-        fig, ax = plt.subplots()
+        _fig, ax = plt.subplots()
         ax.plot(self.grid, field, marker="|", label='uniform grid')
         ax.plot(self.grid_adaptive, field_interp, marker="|", label="adaptive grid")
         ax.grid(True)
@@ -96,7 +96,7 @@ class WaveEqn:
         ## if cylindrical/polar or spherical coordinates are used, ensure that the ghost grid lower bound is greater than zero
         self.order = order
         if (order == 1 or order == 2) and self.ghost_grid[0] <= 0:
-            raise Exception(f"For cylindrical/polar or spherical coordinates, the ghost grid must be > 0. Lower bound={self.ghost_grid[0]}.")
+            raise ValueError(f"For cylindrical/polar or spherical coordinates, the ghost grid must be > 0. Lower bound={self.ghost_grid[0]}.")
         
         ## generate boundary conditions
         self.cs   = cs

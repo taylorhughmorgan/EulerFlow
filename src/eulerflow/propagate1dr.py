@@ -37,7 +37,7 @@ class DragOde1D(OdeBase):
         """
         r, v_r = y
         # calculate the flow state
-        rho_flow, press_flow, vr_flow = self.flow_state.flow_funcs(t, r)
+        rho_flow, _press_flow, vr_flow = self.flow_state.flow_funcs(t, r)
         # calculate the reference velocity, aka diference between particle and flow velocity
         delta_vr = vr_flow - v_r
         # calculate drag force
@@ -58,7 +58,7 @@ class BboOde1D(OdeBase):
         r, v_r = y
 
         # calculate the flow state
-        rho_flow, press_flow, vr_flow = self.flow_state.flow_funcs(t, r)
+        rho_flow, _press_flow, vr_flow = self.flow_state.flow_funcs(t, r)
         dvr_dt_flow = self.flow_state.dvrdtrt_func(t, r)
         m_fluid = self.vol * rho_flow # displaced fluid mass
 
@@ -114,7 +114,7 @@ class PropagateParticle1D:
             part_radius = (3 * part_vol / (4 * np.pi) ) ** (1.0/3.0)
             part = BboOde1D(self.flow_state, part_mass, part_a_ref, part_cd, part_vol, radius_m=part_radius)
         else:
-            raise Exception(f"propgator='{propagator}' is not recognized. Try 'drag' or 'BBO'. ")
+            raise ValueError(f"propagator='{propagator}' is not recognized. Try 'drag' or 'BBO'. ")
         
         res = solve_ivp(part, t_range, r0, t_eval=t_sol)
 
@@ -133,9 +133,9 @@ class PropagateParticle1D:
 
     def plot_traj(self):
         if not self.__solution_reached:
-            raise Exception("Solution has not been reached yet. Run PropagateParticle1D.solve() first")
+            raise RuntimeError("Solution has not been reached yet. Run PropagateParticle1D.solve() first")
         ## plotting distance and velocity vs time
-        fig, ax = plt.subplots()
+        _fig, ax = plt.subplots()
         ax.plot(self.t_ms, self.r_m)
         ax.set_xlabel('time (ms)')
         ax.set_ylabel('displacement (m)')

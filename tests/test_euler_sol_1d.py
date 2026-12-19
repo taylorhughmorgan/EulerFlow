@@ -50,7 +50,7 @@ def test_sod_shock_tube_remains_physical_and_captures_shock():
     res = solve_ivp(es, [0.0, 0.1], y0, method='RK45',
                     max_step=dt, rtol=1e-5, atol=1e-8)
     assert res.success
-    rho_f, u_f, e_f, p_f = es.conv_to_primitive(res.y[:, -1:])
+    rho_f, u_f, _e_f, p_f = es.conv_to_primitive(res.y[:, -1:])
     rho_f, u_f, p_f = rho_f[:, 0], u_f[:, 0], p_f[:, 0]
     assert np.all(np.isfinite(rho_f))
     assert np.all(rho_f > 0.0)

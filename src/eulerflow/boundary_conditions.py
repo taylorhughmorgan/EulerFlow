@@ -26,7 +26,7 @@ def agnostic_bc(ids, bc_id):
         def apply_bcs(u, grid):
             u[ids[0]] = val
     else:
-        raise Exception(f"Boundary condition '{bc_id}' has not been implemented. Valid options are {valid_bcs}.")
+        raise ValueError(f"Boundary condition '{bc_id}' has not been implemented. Valid options are {valid_bcs}.")
     
     return apply_bcs
     
