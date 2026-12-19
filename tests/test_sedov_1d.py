@@ -24,6 +24,12 @@ def test_sedov_1d():
     blast.disp_fields()
     assert all(blast.p > 0) and blast.p.max() < 2.0 * p_expl_pa
 
+def test_default_origin_symmetry_bcs():
+    blast = SedovBlast(1.0, 10.0, 2.0, 60 * 101325, 0.010, order=2)
+    for key in ("rho", "u", "e"):
+        assert blast.bcs[key] == ["reflective", "gradient:0"]
+
+
 def test_weak_shock():
     len_scale_m = 1         # length scale of the problem
     domain_len_m = 20       # size of the domain

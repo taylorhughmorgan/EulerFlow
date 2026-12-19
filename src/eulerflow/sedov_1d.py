@@ -26,6 +26,7 @@ class SedovBlast:
                  gamma: float=1.4,          # ratio of specific heats, N/A
                  min_n_grid_pts: int=500,      # minimum number of grid points
                  relax_factor: float=0.15,   # step function relaxation factor, improves numerical stability
+                 bcs: dict=None,            # boundary conditions; defaults to symmetry at origin
                  ):
         """
         Convert the parameters of the Sedov blast to nondimensional form, for speed and numerical stability.
@@ -38,6 +39,14 @@ class SedovBlast:
         self.rho0_kgpm3    = rho0_kgpm3
         self.order          = order
         self.gamma          = gamma
+        if bcs is None:
+            # Symmetry at the origin: scalar quantities are even (zero gradient)
+            # and radial velocity is odd (reflective), with a transmissive outer
+            # boundary.
+            bcs = {'rho': ['reflective', 'gradient:0'],
+                   'u':   ['reflective', 'gradient:0'],
+                   'e':   ['reflective', 'gradient:0']}
+        self.bcs = bcs
 
         ## dimensionless parameters: scale using rho0, P0, and length scale
         u_scale  = np.sqrt(p0_pa / rho0_kgpm3)
@@ -89,7 +98,7 @@ class SedovBlast:
               ):
         """ Solve the system of partial differential equations using scipy.integrate.solve_ivp"""
         odes = EulerSol(self.grid, order=self.order, gamma=self.gamma,
-                        alpha=[0.5, 0.5], beta=[0.25, 0.5])
+                        alpha=[0.5, 0.5], beta=[0.25, 0.5], bcs=self.bcs)
         y0 = odes.create_ics(self.rho0, self.v0, self.p0)
         t_range = [self.t_star.min(), self.t_star.max()]
         r_range = [self.grid.min(), self.grid.max()]
