@@ -14,7 +14,7 @@ include_directories(${PROJECT_SOURCE_DIR}/include)
 set(SOURCES
     src/test_tns.cpp
     src/taylorneumannsedov.cpp
-    src/TVNS_coefs.c
+    src/tvns_coefs.c
 )
 
 add_executable(main ${SOURCES})

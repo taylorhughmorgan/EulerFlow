@@ -5,6 +5,7 @@ Description: math utilities used commonly among PDE solvers
 """
 import numpy as np
 
+
 def hyperbolic_step(grid: np.array, offset: float, delta: float=1.0):
     """ hyperbolic tangent function to emulate a step function """
     return 0.5 * (1.0 - np.tanh( (grid - offset) / delta) )

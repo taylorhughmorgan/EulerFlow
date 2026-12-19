@@ -4,11 +4,11 @@ Author: Hugh Morgan
 Date: 2024-09-05
 Description: Solve the 1D diffusion equation in cartesian, cylindrical, and spherical coordinates.
 """
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.animation import FuncAnimation
 from scipy.integrate import solve_ivp
-from eulerflow.boundary_conditions import generate_bcs_1d
+
 
 class Diffusion:
     def __init__(self,

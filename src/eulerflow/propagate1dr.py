@@ -4,10 +4,12 @@
 @date: 2025-04-09
 @description: propagate a small particle in a Sedov-Von Neumann-Taylor blast wave.
 """
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.integrate import solve_ivp
+
 from eulerflow import TaylorSol
+
 
 class OdeBase:
     """ Base class for ODE systems for propagators. Assigns particle and flow properties. """

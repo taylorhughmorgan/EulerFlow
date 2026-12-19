@@ -5,7 +5,9 @@ Date: 2024-09-02
 Description: unit test on Sedov blast solver
 """
 from numpy import all
+
 from eulerflow import SedovBlast
+
 
 def test_sedov_1d():
     len_scale_m = 1         # length scale of the problem

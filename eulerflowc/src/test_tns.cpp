@@ -4,7 +4,7 @@
 @description: test the analytical solution to the taylor-Von Neumann-Sedov solution
 */
 #include "taylorneumannsedov.hpp"
-#include "TVNS_coefs.h"
+#include "tvns_coefs.h"
 
 int main() {
     double rho0_kgpm3 = 1.225;

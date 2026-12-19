@@ -4,11 +4,13 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and spherical coordinates using a MUSCL-HLLC finite-volume scheme in 1D.
 """
-import numpy as np
-import matplotlib.pyplot as plt
 import time
-from scipy.integrate import solve_ivp
 from math import gamma as gamma_func
+
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.integrate import solve_ivp
+
 from eulerflow.euler_sol_1d import EulerSol, ShockReachEnd
 from eulerflow.mathutils import hyperbolic_step
 

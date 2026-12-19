@@ -4,10 +4,9 @@
 @date: 2024-08-26
 @description: Solve the Taylor-Von Neumann-Sedov analytical solution to the Euler Equations using the self-similarity variable approach.
 """
-import numpy as np
+
 import matplotlib.pyplot as plt
-from tqdm import tqdm
-import time
+import numpy as np
 
 
 def p_ratio_fit(x, a, b, c):

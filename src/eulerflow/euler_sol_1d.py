@@ -4,12 +4,10 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and polar coordinates using a finite-volume scheme in 1D.
 """
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.integrate import solve_ivp
-from eulerflow.boundary_conditions import generate_bcs_1d
-from eulerflow.jameson_schmidt_turkel import jst_dissip_flux, jst_2nd_order_euler_flux
-from math import gamma as gamma_func
 
 
 def _minmod(a, b):
@@ -358,6 +356,7 @@ class EulerSol:
 
 if __name__ == '__main__':
     from tqdm import tqdm
+
     from eulerflow.mathutils import hyperbolic_step
     #%% solving the euler equations for a discrete shock
     order = 2

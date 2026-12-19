@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from eulerflow.taylor_neumann_sedov import TaylorSol, SelfSimilarSol
+from eulerflow.taylor_neumann_sedov import SelfSimilarSol, TaylorSol
 
 
 @pytest.fixture(scope="module")

@@ -4,12 +4,14 @@ Author: Hugh Morgan
 Date: 2024-09-05
 Description: Solve the 1D diffusion equation in cartesian, cylindrical, and spherical coordinates.
 """
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.interpolate import interp1d
 from scipy.ndimage import gaussian_filter1d
+
 from eulerflow.boundary_conditions import generate_bcs_1d
+
 
 class AdaptiveGrid:
     """ interpolating onto adaptive grid """

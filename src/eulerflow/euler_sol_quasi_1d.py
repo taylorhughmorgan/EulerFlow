@@ -4,11 +4,12 @@ Author: Hugh Morgan
 Date: 2024-08-26
 Description: Solve the 1D Euler equations in cartesian, cylindrical, and polar coordinates using the Jameson-Shmidt Turkel numerical scheme in 1D.
 """
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.integrate import solve_ivp
-from eulerflow.boundary_conditions import generate_bcs_1d, valid_bcs
-from eulerflow.jameson_schmidt_turkel import jst_dissip_flux, jst_2nd_order_euler_flux
+
+from eulerflow.boundary_conditions import generate_bcs_1d
+from eulerflow.jameson_schmidt_turkel import jst_2nd_order_euler_flux, jst_dissip_flux
 
 
 class EulerSolQuasi1D:
